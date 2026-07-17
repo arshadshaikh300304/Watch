@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
-import { ShoppingBag, Heart, Compass, ShieldCheck, Mail, MapPin, User, Sun, Moon } from 'lucide-react';
+import { ShoppingBag, Heart, Compass, ShieldCheck, Mail, MapPin, User } from 'lucide-react';
 import Lenis from 'lenis';
 import './App.css';
 
@@ -29,7 +29,6 @@ export default function App() {
   const [loaded, setLoaded] = useState(false);
   const [currentPage, setCurrentPage] = useState('home'); // home | wishlist | cart | login
   const [user, setUser] = useState({ loggedIn: false, name: '' });
-  const [theme, setTheme] = useState('dark'); // dark | light
 
   const [cartOpen, setCartOpen] = useState(false);
   const [cartItems, setCartItems] = useState([]);
@@ -42,17 +41,6 @@ export default function App() {
   const [flyItems, setFlyItems] = useState([]);
 
   const cartBtnRef = useRef(null);
-
-  // Toggle Theme Handler
-  const toggleTheme = () => {
-    const nextTheme = theme === 'dark' ? 'light' : 'dark';
-    setTheme(nextTheme);
-    if (nextTheme === 'light') {
-      document.documentElement.classList.add('light');
-    } else {
-      document.documentElement.classList.remove('light');
-    }
-  };
 
   // Scroll Progress logic for header indicator
   const { scrollYProgress } = useScroll();
@@ -205,10 +193,9 @@ export default function App() {
               justifyContent: 'space-between',
               padding: '0 8%',
               zIndex: 900,
-              backgroundColor: theme === 'dark' ? 'rgba(9, 10, 9, 0.85)' : 'rgba(244, 246, 244, 0.85)',
+              backgroundColor: 'rgba(9, 10, 9, 0.85)',
               backdropFilter: 'blur(20px)',
               borderBottom: '1px solid var(--border-color)',
-              transition: 'background-color 0.5s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.5s ease',
             }}
           >
             {/* Logo */}
@@ -268,23 +255,6 @@ export default function App() {
 
             {/* Toolbar Buttons */}
             <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem' }}>
-              {/* Theme Toggle Button */}
-              <Magnetic range={35}>
-                <button
-                  onClick={toggleTheme}
-                  style={{
-                    color: 'var(--text-primary)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    padding: '0.5rem',
-                    transition: 'color 0.3s',
-                  }}
-                >
-                  {theme === 'dark' ? <Sun size={20} /> : <Moon size={20} />}
-                </button>
-              </Magnetic>
-
               {/* Account Sign In */}
               <Magnetic range={35}>
                 <button
@@ -462,13 +432,13 @@ export default function App() {
                 <BrandCarousel />
 
                 {/* Stacking Showrooms Section */}
-                <StickyStackingSection theme={theme} />
+                <StickyStackingSection />
 
                 {/* Scroll Watch Showcase */}
                 <ScrollWatchShowcase />
 
                 {/* Panoramic Elements Showcase Banner */}
-                <WatchShowcaseBanner theme={theme} />
+                <WatchShowcaseBanner />
 
                 {/* Boutique Store Grid */}
                 <ProductFilters
@@ -487,7 +457,6 @@ export default function App() {
                     borderBottom: '1px solid var(--border-color)',
                     position: 'relative',
                     zIndex: 5,
-                    transition: 'background-color 0.5s, border-color 0.5s',
                   }}
                 >
                   <div
@@ -558,10 +527,9 @@ export default function App() {
                       border: '1px solid var(--border-color)',
                       padding: '4.5rem 3rem',
                       textAlign: 'center',
-                      boxShadow: '0 25px 50px rgba(0,0,0,0.2)',
+                      boxShadow: '0 25px 50px rgba(0,0,0,0.4)',
                       position: 'relative',
                       overflow: 'hidden',
-                      transition: 'background-color 0.5s, border-color 0.5s',
                     }}
                   >
                     <div
@@ -713,11 +681,10 @@ export default function App() {
           <footer
             style={{
               padding: '6rem 8% 3rem 8%',
-              backgroundColor: theme === 'dark' ? '#030303' : '#eaedea',
+              backgroundColor: '#030303',
               borderTop: '1px solid var(--border-color)',
               position: 'relative',
               zIndex: 5,
-              transition: 'background-color 0.5s, border-color 0.5s',
             }}
           >
             <motion.div

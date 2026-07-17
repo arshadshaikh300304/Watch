@@ -3,7 +3,7 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import showcaseImg from '../assets/showcase_watches.png';
 import waveImg from '../assets/wave_watch.png';
 
-function BannerSegment({ image, title, desc, category, align = 'left', theme }) {
+function BannerSegment({ image, title, desc, category, align = 'left' }) {
   const ref = useRef(null);
 
   // Track the scroll of this segment
@@ -66,7 +66,7 @@ function BannerSegment({ image, title, desc, category, align = 'left', theme }) 
         style={{
           position: 'relative',
           zIndex: 2,
-          backgroundColor: theme === 'dark' ? 'rgba(9, 10, 9, 0.75)' : 'rgba(255, 255, 255, 0.75)',
+          backgroundColor: 'rgba(9, 10, 9, 0.75)',
           backdropFilter: 'blur(12px)',
           border: '1px solid var(--border-color)',
           borderRadius: '8px',
@@ -110,7 +110,7 @@ function BannerSegment({ image, title, desc, category, align = 'left', theme }) 
   );
 }
 
-export default function WatchShowcaseBanner({ theme }) {
+export default function WatchShowcaseBanner() {
   return (
     <section style={{ backgroundColor: 'var(--bg-primary)', position: 'relative', zIndex: 5 }}>
       {/* Title Divider */}
@@ -130,7 +130,6 @@ export default function WatchShowcaseBanner({ theme }) {
         title="Terrestrial Caliber"
         desc="Calibrated to survive rigorous mountain climbing, shock-heavy terrain, and extreme temperature fluctuations."
         align="left"
-        theme={theme}
       />
 
       {/* Segment 2: Wave Diver Showcase */}
@@ -140,7 +139,6 @@ export default function WatchShowcaseBanner({ theme }) {
         title="Deep-Sea Hydro-Grip"
         desc="Equipped with heavy water-resistant seals and a highly visible luminescent dial to command the deep ocean waves."
         align="right"
-        theme={theme}
       />
     </section>
   );

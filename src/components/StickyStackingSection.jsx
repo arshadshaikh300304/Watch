@@ -36,7 +36,7 @@ const COLLECTIONS = [
   },
 ];
 
-function Card({ collection, index, totalCards, theme }) {
+function Card({ collection, index, totalCards }) {
   const containerRef = useRef(null);
 
   // Track scroll position of this card's container block
@@ -77,9 +77,7 @@ function Card({ collection, index, totalCards, theme }) {
           animate="rest"
           style={{
             border: '1px solid var(--border-color)',
-            background: theme === 'dark'
-              ? 'linear-gradient(135deg, rgba(15, 15, 15, 0.95) 0%, rgba(5, 5, 5, 0.98) 100%)'
-              : 'linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(240, 240, 240, 0.98) 100%)',
+            background: 'linear-gradient(135deg, rgba(15, 15, 15, 0.95) 0%, rgba(5, 5, 5, 0.98) 100%)',
           }}
         >
           {/* Card glow element */}
@@ -213,7 +211,7 @@ function Card({ collection, index, totalCards, theme }) {
   );
 }
 
-export default function StickyStackingSection({ theme }) {
+export default function StickyStackingSection() {
   const containerRef = useRef(null);
 
   return (
@@ -235,7 +233,7 @@ export default function StickyStackingSection({ theme }) {
       </div>
       <div>
         {COLLECTIONS.map((col, idx) => (
-          <Card key={idx} collection={col} index={idx} totalCards={COLLECTIONS.length} theme={theme} />
+          <Card key={idx} collection={col} index={idx} totalCards={COLLECTIONS.length} />
         ))}
       </div>
     </section>

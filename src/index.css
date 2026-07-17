@@ -37,27 +37,6 @@
   --transition-smooth: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-html.light {
-  /* Color Tokens - Rolex Light Mode Curation */
-  --bg-primary: #f4f6f4;
-  --bg-secondary: #ffffff;
-  --bg-tertiary: #e7eae8;
-  --border-color: rgba(9, 10, 9, 0.08);
-  
-  --accent-gold: #9e7f24;
-  --accent-gold-light: #b09138;
-  --accent-gold-dark: #6e5414;
-  
-  --text-primary: #090a09;
-  --text-secondary: #4e5551;
-  --text-muted: #7f8a84;
-  
-  --gold-glow: 0 0 20px rgba(158, 127, 36, 0.1);
-  --gold-glow-strong: 0 0 35px rgba(158, 127, 36, 0.2);
-  --green-glow: 0 0 20px rgba(0, 79, 48, 0.1);
-  --green-glow-strong: 0 0 35px rgba(0, 79, 48, 0.2);
-}
-
 * {
   box-sizing: border-box;
   margin: 0;
@@ -72,7 +51,6 @@ html, body {
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  transition: background-color 0.5s cubic-bezier(0.16, 1, 0.3, 1), color 0.5s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* Custom Scrollbar */
