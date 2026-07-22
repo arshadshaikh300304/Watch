@@ -17,7 +17,7 @@ export default function WishlistPage({ wishlist, onToggleWishlist, onAddToCart, 
   };
 
   return (
-    <div style={{ padding: '8rem 8% 6rem 8%', minHeight: '80vh', textAlign: 'center', backgroundColor: 'var(--bg-primary)' }}>
+    <div className="wishlist-page-container" style={{ padding: '8rem 8% 6rem 8%', minHeight: '80vh', textAlign: 'center', backgroundColor: 'var(--bg-primary)' }}>
       {/* Page Header */}
       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', marginBottom: '4rem', gap: '1rem' }}>
         <Magnetic range={20}>

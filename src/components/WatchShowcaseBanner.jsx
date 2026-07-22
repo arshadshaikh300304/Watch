@@ -19,6 +19,7 @@ function BannerSegment({ image, title, desc, category, align = 'left' }) {
   return (
     <div
       ref={ref}
+      className="banner-segment-container"
       style={{
         position: 'relative',
         height: '80vh',
@@ -59,6 +60,7 @@ function BannerSegment({ image, title, desc, category, align = 'left' }) {
 
       {/* Side-positioned card to prevent blocking the watches in the center */}
       <motion.div
+        className="banner-card-overlay"
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}

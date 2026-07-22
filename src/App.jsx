@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
-import { ShoppingBag, Heart, Compass, ShieldCheck, Mail, MapPin, User } from 'lucide-react';
+import { ShoppingBag, Heart, Compass, ShieldCheck, Mail, MapPin, User, Menu, X } from 'lucide-react';
 import Lenis from 'lenis';
 import './App.css';
 
@@ -29,6 +29,7 @@ export default function App() {
   const [loaded, setLoaded] = useState(false);
   const [currentPage, setCurrentPage] = useState('home'); // home | wishlist | cart | login
   const [user, setUser] = useState({ loggedIn: false, name: '' });
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const [cartOpen, setCartOpen] = useState(false);
   const [cartItems, setCartItems] = useState([]);
@@ -365,8 +366,94 @@ export default function App() {
                   )}
                 </button>
               </Magnetic>
+
+              {/* Mobile Menu Toggle Button */}
+              <button
+                className="mobile-menu-toggle"
+                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                style={{
+                  display: 'none',
+                  color: 'var(--text-primary)',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  padding: '0.5rem',
+                  transition: 'color 0.3s',
+                  background: 'none',
+                  border: 'none',
+                  cursor: 'pointer',
+                }}
+              >
+                {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
+              </button>
             </div>
           </motion.header>
+
+          {/* Mobile Menu Panel */}
+          <AnimatePresence>
+            {mobileMenuOpen && (
+              <motion.div
+                initial={{ opacity: 0, height: 0 }}
+                animate={{ opacity: 1, height: 'auto' }}
+                exit={{ opacity: 0, height: 0 }}
+                transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+                style={{
+                  position: 'fixed',
+                  top: '90px',
+                  left: 0,
+                  right: 0,
+                  backgroundColor: 'rgba(9, 10, 9, 0.98)',
+                  backdropFilter: 'blur(20px)',
+                  zIndex: 899,
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: 'center',
+                  gap: '2rem',
+                  padding: '3rem 2rem',
+                  borderBottom: '1px solid var(--border-color)',
+                  overflow: 'hidden',
+                }}
+              >
+                {['Showrooms', 'Boutique', 'Heritage', 'Testimonials'].map((link) => {
+                  const targetId =
+                    link === 'Showrooms'
+                      ? 'collections-stack'
+                      : link === 'Boutique'
+                      ? 'collections-boutique'
+                      : link === 'Heritage'
+                      ? 'collections-stack'
+                      : 'testimonials-section';
+                  return (
+                    <motion.button
+                      key={link}
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.3 }}
+                      onClick={() => {
+                        setMobileMenuOpen(false);
+                        setCurrentPage('home');
+                        setTimeout(() => {
+                          const el = document.getElementById(targetId);
+                          if (el) el.scrollIntoView({ behavior: 'smooth' });
+                        }, 150);
+                      }}
+                      style={{
+                        fontSize: '1.1rem',
+                        textTransform: 'uppercase',
+                        letterSpacing: '0.2em',
+                        color: 'var(--text-primary)',
+                        fontWeight: 500,
+                        background: 'none',
+                        border: 'none',
+                        cursor: 'pointer',
+                      }}
+                    >
+                      {link}
+                    </motion.button>
+                  );
+                })}
+              </motion.div>
+            )}
+          </AnimatePresence>
 
           {/* Flying Watch Portal elements */}
           <AnimatePresence>
@@ -833,6 +920,23 @@ export default function App() {
         .newsletter-submit-btn:hover {
           background-color: var(--accent-gold-light);
           box-shadow: 0 5px 15px rgba(197, 168, 128, 0.35);
+        }
+        @media (max-width: 900px) {
+          .nav-desktop-links {
+            display: none !important;
+          }
+          .mobile-menu-toggle {
+            display: flex !important;
+          }
+        }
+        @media (max-width: 480px) {
+          header h1 {
+            font-size: 1.15rem !important;
+            letter-spacing: 0.1em !important;
+          }
+          header {
+            padding: 0 4% !important;
+          }
         }
       `}</style>
     </>

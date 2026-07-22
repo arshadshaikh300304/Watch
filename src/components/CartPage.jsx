@@ -83,7 +83,7 @@ export default function CartPage({ cartItems, onRemove, setCartItems, onGoHome }
   };
 
   return (
-    <div style={{ padding: '8rem 8% 6rem 8%', minHeight: '80vh', backgroundColor: 'var(--bg-primary)' }}>
+    <div className="cart-page-container" style={{ padding: '8rem 8% 6rem 8%', minHeight: '80vh', backgroundColor: 'var(--bg-primary)' }}>
       {/* Back button */}
       <div style={{ textAlign: 'left', marginBottom: '2rem' }}>
         <Magnetic range={20}>

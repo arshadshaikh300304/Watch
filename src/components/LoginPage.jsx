@@ -37,6 +37,7 @@ export default function LoginPage({ onLoginSuccess, onGoHome }) {
 
   return (
     <div
+      className="login-page-container"
       style={{
         padding: '8rem 8% 6rem 8%',
         minHeight: '90vh',
@@ -69,6 +70,7 @@ export default function LoginPage({ onLoginSuccess, onGoHome }) {
 
       {/* Auth Card */}
       <div
+        className="auth-card-container"
         style={{
           width: '100%',
           maxWidth: '460px',
