@@ -184,7 +184,7 @@ export default function WishlistPage({ wishlist, onToggleWishlist, onAddToCart, 
                       {watch.ref}
                     </span>
                     <span style={{ fontSize: '1.1rem', fontWeight: 600, color: '#fff', fontFamily: 'var(--font-mono)' }}>
-                      ₹{(watch.price * 85).toLocaleString()}
+                      ₹{watch.price.toLocaleString('en-IN')}
                     </span>
                   </div>
                 </div>

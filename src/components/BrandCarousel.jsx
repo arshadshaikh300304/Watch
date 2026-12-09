@@ -8,6 +8,12 @@ const BRANDS = [
   { name: 'Vacheron Constantin', icon: Shield, tag: 'Geneva Hallmark' },
   { name: 'Cartier', icon: Star, tag: 'Artisanal Shapes' },
   { name: 'Omega', icon: Cpu, tag: 'Co-Axial Master' },
+  { name: 'Bvlgari Octo', icon: Star, tag: 'Ultra-Thin Italian' },
+  { name: 'Seiko', icon: Compass, tag: 'Japanese Precision' },
+  { name: 'Edifice', icon: Clock, tag: 'Solar Sapphire' },
+  { name: 'Fossil', icon: RefreshCw, tag: 'Modern Heritage' },
+  { name: 'Titan', icon: Sparkles, tag: 'Edge Mechanical' },
+  { name: 'Timex', icon: Award, tag: 'Marlin Automatic' },
   { name: 'Breitling', icon: Clock, tag: 'Aviation Instruments' },
   { name: 'Hublot', icon: RefreshCw, tag: 'Fusion Materials' },
 ];

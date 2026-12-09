@@ -10,8 +10,8 @@ export default function CartPage({ cartItems, onRemove, setCartItems, onGoHome }
   const [processMsg, setProcessMsg] = useState('');
   const [txnId, setTxnId] = useState(0);
 
-  // Conversion rate USD to INR: 85
-  const subtotal = cartItems.reduce((acc, item) => acc + item.watch.price * item.quantity, 0) * 85;
+  // Prices are stored in INR
+  const subtotal = cartItems.reduce((acc, item) => acc + item.watch.price * item.quantity, 0);
   const insurance = subtotal > 0 ? 12000 : 0; // ₹12,000 vault insurance
   const total = subtotal + insurance;
 
@@ -195,7 +195,7 @@ export default function CartPage({ cartItems, onRemove, setCartItems, onGoHome }
                   </div>
 
                   <span style={{ fontSize: '1.1rem', fontWeight: 600, color: '#fff', fontFamily: 'var(--font-mono)', minWidth: '100px', textAlign: 'right' }}>
-                    ₹{(item.watch.price * item.quantity * 85).toLocaleString()}
+                    ₹{(item.watch.price * item.quantity).toLocaleString('en-IN')}
                   </span>
 
                   <button
@@ -238,11 +238,11 @@ export default function CartPage({ cartItems, onRemove, setCartItems, onGoHome }
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem', fontSize: '0.9rem', color: 'var(--text-secondary)' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                 <span>Subtotal</span>
-                <span style={{ color: '#fff', fontFamily: 'var(--font-mono)' }}>₹{subtotal.toLocaleString()}</span>
+                <span style={{ color: '#fff', fontFamily: 'var(--font-mono)' }}>₹{subtotal.toLocaleString('en-IN')}</span>
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                 <span>Vault Allocation & Insurance</span>
-                <span style={{ color: '#fff', fontFamily: 'var(--font-mono)' }}>₹{insurance.toLocaleString()}</span>
+                <span style={{ color: '#fff', fontFamily: 'var(--font-mono)' }}>₹{insurance.toLocaleString('en-IN')}</span>
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                 <span>Insured Secure Shipping</span>
@@ -251,7 +251,7 @@ export default function CartPage({ cartItems, onRemove, setCartItems, onGoHome }
               <div style={{ borderTop: '1px solid rgba(255,255,255,0.06)', margin: '0.8rem 0' }} />
               <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '1.25rem', color: '#fff', fontWeight: 600 }}>
                 <span>Total</span>
-                <span style={{ fontFamily: 'var(--font-mono)', color: 'var(--accent-gold-light)' }}>₹{total.toLocaleString()}</span>
+                <span style={{ fontFamily: 'var(--font-mono)', color: 'var(--accent-gold-light)' }}>₹{total.toLocaleString('en-IN')}</span>
               </div>
             </div>
 

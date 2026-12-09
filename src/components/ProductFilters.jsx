@@ -3,7 +3,20 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Heart, ShoppingBag, Eye, Star } from 'lucide-react';
 import { WATCHES } from '../data/watches';
 
-const BRANDS = ['All', 'Rolex', 'Patek Philippe', 'Audemars Piguet', 'Vacheron Constantin'];
+const BRANDS = [
+  'All',
+  'Timex',
+  'Titan',
+  'Fossil',
+  'Edifice',
+  'Seiko',
+  'Omega',
+  'Bvlgari Octo',
+  'Rolex',
+  'Patek Philippe',
+  'Audemars Piguet',
+  'Vacheron Constantin',
+];
 
 function ProductCard({ watch, onAddToCart, onQuickView, isWishlisted, onToggleWishlist }) {
   const cardRef = useRef(null);
@@ -207,7 +220,7 @@ function ProductCard({ watch, onAddToCart, onQuickView, isWishlisted, onToggleWi
             <span style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>{watch.rating}</span>
           </div>
           <span style={{ fontSize: '1.05rem', fontWeight: 600, color: '#fff', fontFamily: 'var(--font-mono)' }}>
-            ₹{(watch.price * 85).toLocaleString()}
+            ₹{watch.price.toLocaleString('en-IN')}
           </span>
         </div>
       </div>
@@ -261,10 +274,13 @@ function ProductCard({ watch, onAddToCart, onQuickView, isWishlisted, onToggleWi
 export default function ProductFilters({ onAddToCart, onQuickView, wishlist, onToggleWishlist }) {
   const [activeBrand, setActiveBrand] = useState('All');
 
-  // Filter watches based on selection
-  const filteredWatches = activeBrand === 'All' 
-    ? WATCHES 
-    : WATCHES.filter((w) => w.brand === activeBrand);
+  // Filter watches based on selection and keep sorted from low to high price
+  const filteredWatches = (activeBrand === 'All'
+    ? WATCHES
+    : WATCHES.filter((w) => w.brand === activeBrand)
+  )
+    .slice()
+    .sort((a, b) => a.price - b.price);
 
   return (
     <section

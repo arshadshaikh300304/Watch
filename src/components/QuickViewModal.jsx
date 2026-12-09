@@ -179,7 +179,7 @@ export default function QuickViewModal({ watch, isOpen, onClose, onAddToCart, is
                   style={{ display: 'flex', alignItems: 'center', gap: '2rem', margin: '0.2rem 0' }}
                 >
                   <span style={{ fontSize: '1.4rem', color: '#fff', fontWeight: 600, fontFamily: 'var(--font-mono)' }}>
-                    ₹{(watch.price * 85).toLocaleString()}
+                    ₹{watch.price.toLocaleString('en-IN')}
                   </span>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
                     {[...Array(5)].map((_, i) => (

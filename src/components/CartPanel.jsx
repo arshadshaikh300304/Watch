@@ -160,7 +160,7 @@ export default function CartPanel({ isOpen, onClose, cartItems, onRemove, onChec
                           {item.watch.name}
                         </h4>
                         <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)', fontFamily: 'var(--font-mono)' }}>
-                          {item.quantity} x ₹{(item.watch.price * 85).toLocaleString()}
+                          {item.quantity} x ₹{item.watch.price.toLocaleString('en-IN')}
                         </span>
                       </div>
                       <button
@@ -199,7 +199,7 @@ export default function CartPanel({ isOpen, onClose, cartItems, onRemove, onChec
                     Total Allocation
                   </span>
                   <span style={{ fontSize: '1.3rem', fontWeight: 600, color: '#fff', fontFamily: 'var(--font-mono)' }}>
-                    ₹{(totalPrice * 85).toLocaleString()}
+                    ₹{totalPrice.toLocaleString('en-IN')}
                   </span>
                 </div>
 
