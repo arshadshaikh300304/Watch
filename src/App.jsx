@@ -3,6 +3,7 @@ import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
 import { ShoppingBag, Heart, Compass, ShieldCheck, Mail, MapPin, User, Menu, X } from 'lucide-react';
 import Lenis from 'lenis';
 import './App.css';
+import { WATCHES } from './data/watches';
 
 // Import Custom Components
 import Preloader from './components/Preloader';
@@ -886,7 +887,7 @@ export default function App() {
             </div>
           </footer>
 
-          {/* Quick View Modal */}
+          {/* Quick View / 3D Watch Showcase Modal */}
           <QuickViewModal
             watch={quickViewWatch}
             isOpen={quickViewOpen}
@@ -894,6 +895,8 @@ export default function App() {
             onAddToCart={handleAddToCart}
             isWishlisted={quickViewWatch ? wishlist.includes(quickViewWatch.id) : false}
             onToggleWishlist={handleToggleWishlist}
+            allWatches={WATCHES}
+            onSelectWatch={handleQuickView}
           />
 
           {/* Slide-out Cart Panel */}

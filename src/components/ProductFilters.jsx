@@ -1,6 +1,6 @@
 import { useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Heart, ShoppingBag, Eye, Star } from 'lucide-react';
+import { Heart, ShoppingBag, Box, Star } from 'lucide-react';
 import { WATCHES } from '../data/watches';
 
 const BRANDS = [
@@ -178,12 +178,37 @@ function ProductCard({ watch, onAddToCart, onQuickView, isWishlisted, onToggleWi
           }}
         />
 
+        {/* Subtle 3D badge on watch pic */}
+        <div
+          style={{
+            position: 'absolute',
+            bottom: '0.6rem',
+            right: '0.6rem',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '0.3rem',
+            padding: '0.24rem 0.55rem',
+            borderRadius: '999px',
+            backgroundColor: 'rgba(10, 10, 10, 0.78)',
+            border: '1px solid rgba(194, 160, 93, 0.3)',
+            color: 'var(--accent-gold-light)',
+            fontSize: '0.62rem',
+            fontWeight: 600,
+            letterSpacing: '0.1em',
+            textTransform: 'uppercase',
+            zIndex: 2,
+          }}
+        >
+          <Box size={11} style={{ color: 'var(--accent-gold)' }} />
+          3D
+        </div>
+
         {/* Hover quick view overlay indicator */}
         <div
           style={{
             position: 'absolute',
             inset: 0,
-            backgroundColor: 'rgba(5,5,5,0.4)',
+            backgroundColor: 'rgba(5,5,5,0.48)',
             backdropFilter: 'blur(3px)',
             opacity: 0,
             display: 'flex',
@@ -196,11 +221,12 @@ function ProductCard({ watch, onAddToCart, onQuickView, isWishlisted, onToggleWi
             letterSpacing: '0.15em',
             fontWeight: 500,
             transition: 'opacity 0.3s',
+            zIndex: 3,
           }}
           className="hover-overlay-view"
         >
-          <Eye size={16} style={{ color: 'var(--accent-gold)' }} />
-          Inspect Caliber
+          <Box size={16} style={{ color: 'var(--accent-gold)' }} />
+          3D Watch Showcase
         </div>
       </div>
 
@@ -259,6 +285,40 @@ function ProductCard({ watch, onAddToCart, onQuickView, isWishlisted, onToggleWi
         >
           <ShoppingBag size={14} />
           Add to Cart
+        </button>
+        <button
+          onClick={(e) => {
+            e.stopPropagation();
+            onQuickView(watch);
+          }}
+          title="Open 3D Watch Showcase"
+          style={{
+            padding: '0.8rem 0.9rem',
+            backgroundColor: 'rgba(194, 160, 93, 0.1)',
+            border: '1px solid rgba(194, 160, 93, 0.28)',
+            borderRadius: '4px',
+            color: 'var(--accent-gold-light)',
+            fontSize: '0.72rem',
+            fontWeight: 600,
+            textTransform: 'uppercase',
+            letterSpacing: '0.08em',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: '0.35rem',
+            transition: 'all 0.3s',
+          }}
+          onMouseEnter={(e) => {
+            e.currentTarget.style.backgroundColor = 'var(--accent-gold)';
+            e.currentTarget.style.color = 'var(--bg-primary)';
+          }}
+          onMouseLeave={(e) => {
+            e.currentTarget.style.backgroundColor = 'rgba(194, 160, 93, 0.1)';
+            e.currentTarget.style.color = 'var(--accent-gold-light)';
+          }}
+        >
+          <Box size={14} />
+          3D
         </button>
       </div>
 
